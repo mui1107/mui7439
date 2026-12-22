@@ -1355,10 +1355,10 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
 
 
 /* =========================================================
-   V7 — 名片首頁：只留一張小名片 + 各區域按鈕，點進去才是各區域
+   V7 — 名片首頁：一張小名片，基本資訊 + 小按鈕都在卡片裡
    ========================================================= */
 .card-home-page{
-  max-width:400px;
+  max-width:320px;
   min-height:100svh;
   display:flex;
   flex-direction:column;
@@ -1366,36 +1366,70 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
   padding-top:40px;
   padding-bottom:40px;
 }
-.card-home-page .hero.card-section{
+.id-card{
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  min-height:0;
-  grid-template-columns:none;
-  padding:34px 26px;
-  margin-bottom:22px;
+  padding:26px 22px 22px;
 }
-.card-home-page .hero-frame{
-  width:150px;
-  height:174px;
+.id-card .hero{
+  padding:0;
+  margin:0;
+  width:100%;
 }
-.card-home-page .hero-name{
-  font-size:30px;
+.id-card .hero-frame{
+  width:92px;
+  height:106px;
+  border-radius:60px 60px 14px 14px;
 }
-.card-home-page .hero-rule{
-  margin-left:auto;
-  margin-right:auto;
+.id-card .hero-frame img{
+  object-position:50% 12%;
 }
-.card-home-page .tag-row{
+.id-card .hero-name{
+  margin:14px 0 2px;
+  font-size:21px;
+  letter-spacing:.08em;
+}
+.id-card .hero-rule{
+  width:26px;
+  height:1px;
+  margin:9px auto 11px;
+}
+.id-card .tag-row{
   justify-content:center;
+  gap:6px;
 }
-.card-home-page .avatar-credit{
+.id-card .tag{
+  font-size:10.5px;
+  padding:3px 9px;
+}
+.id-card .avatar-credit{
   text-align:center;
+  margin-top:10px;
+  font-size:10px;
 }
-.card-home-nav{
-  gap:12px;
+.id-card-nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  margin-top:18px;
+  width:100%;
 }
-.card-home-nav .works-link{
-  font-size:16px;
+.id-card-nav a{
+  font-family:var(--sans);
+  font-size:12px;
+  color:var(--rose-deep);
+  background:rgba(255,255,255,.55);
+  border:1px solid rgba(var(--rose-rgb),.3);
+  border-radius:999px;
+  padding:6px 14px;
+  text-decoration:none;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.id-card-nav a:hover{
+  background:#fff;
+  border-color:var(--rose);
+  transform:translateY(-1px);
 }
