@@ -1357,6 +1357,21 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
 /* =========================================================
    V7 — 名片首頁：一張小名片，基本資訊 + 小按鈕都在卡片裡
    ========================================================= */
+html:has(body.card-home-body){
+  background:#fbeef3;
+}
+body.card-home-body{
+  min-height:0;
+  background:#fbeef3;
+}
+body.card-home-body::before,
+body.card-home-body::after{
+  display:none;
+}
+.card-home-body .page::before,
+.card-home-body .page::after{
+  display:none;
+}
 .card-home-page{
   max-width:480px;
   padding-top:0;
