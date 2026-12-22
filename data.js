@@ -15,7 +15,7 @@ const SITE_DATA = {
 
   // ---------- 個人檔案（最上面那一區）----------
   profile: {
-    avatar: "images/avatar.png",
+    avatar: "images/avatar2.jpg",
     // 頭像立繪的繪師標註，沒有就留空 ""
     avatarArtist: "",
     avatarArtistUrl: "",

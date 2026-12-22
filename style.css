@@ -1394,19 +1394,6 @@ body.card-home-body::after{
   display:block;
 }
 
-.splash-scrim{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:linear-gradient(
-    100deg,
-    rgba(255,246,249,.97) 0%,
-    rgba(255,246,249,.88) 32%,
-    rgba(255,246,249,.42) 56%,
-    rgba(255,246,249,0) 76%
-  );
-}
-
 .splash-frame{
   position:relative;
   z-index:2;
@@ -1433,6 +1420,7 @@ body.card-home-body::after{
   letter-spacing:.36em;
   color:var(--gold-soft);
   font-weight:600;
+  text-shadow:0 1px 10px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.9);
 }
 
 .splash-name{
@@ -1443,6 +1431,7 @@ body.card-home-body::after{
   line-height:1.1;
   letter-spacing:.07em;
   color:var(--rose-deep);
+  text-shadow:0 2px 16px rgba(255,255,255,.95),0 1px 3px rgba(255,255,255,.9);
 }
 .splash-name .emoji{ margin-right:8px; }
 
@@ -1451,6 +1440,7 @@ body.card-home-body::after{
   font-size:13px;
   font-style:italic;
   color:var(--text-muted);
+  text-shadow:0 1px 10px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.9);
 }
 
 .splash-tags{
@@ -1461,13 +1451,15 @@ body.card-home-body::after{
 .splash-tags .tag{
   font-size:11px;
   padding:4px 10px;
-  background:rgba(255,255,255,.55);
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(4px);
 }
 
 .splash-credit{
   margin:14px 0 0;
   font-size:10px;
   color:var(--text-faint);
+  text-shadow:0 1px 8px rgba(255,255,255,.9);
 }
 .splash-credit a{
   color:var(--rose);
@@ -1487,7 +1479,7 @@ body.card-home-body::after{
   padding:9px 16px;
   border:1px solid rgba(var(--rose-rgb),.35);
   border-radius:999px;
-  background:rgba(255,255,255,.58);
+  background:rgba(255,255,255,.78);
   backdrop-filter:blur(6px);
   color:var(--rose-deep);
   font-size:12.5px;
