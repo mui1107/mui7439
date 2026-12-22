@@ -1362,12 +1362,13 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
   padding-top:0;
   padding-bottom:0;
 }
-.id-card{
+.card-home-page .id-card{
   display:flex;
   flex-direction:column;
   align-items:stretch;
   text-align:left;
-  padding:20px 24px;
+  padding:16px 20px;
+  margin:0;
 }
 .id-card .hero{
   padding:0;
@@ -1421,7 +1422,7 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
   flex-wrap:wrap;
   justify-content:flex-start;
   gap:7px;
-  margin-top:16px;
+  margin-top:12px;
   width:100%;
 }
 .id-card-nav a{
