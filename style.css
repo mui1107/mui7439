@@ -1359,12 +1359,8 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
    ========================================================= */
 .card-home-page{
   max-width:480px;
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding-top:40px;
-  padding-bottom:40px;
+  padding-top:0;
+  padding-bottom:0;
 }
 .id-card{
   display:flex;
