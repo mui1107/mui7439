@@ -20,16 +20,27 @@ function el(tag, className, html) {
 /* ---------- Hero ---------- */
 function renderHero(data) {
   const hero = document.getElementById("hero");
+  if (!hero) return;
+  hero.innerHTML = "";
+
+  const visual = el("div", "hero-visual");
   const frame = el("div", "hero-frame", `<img src="${data.avatar}" alt="${data.displayName} 的頭像" />`);
+  visual.appendChild(frame);
+
+  const content = el("div", "hero-content");
+  content.appendChild(el("p", "hero-kicker", "A LITTLE SPACE OF MY OWN"));
   const name = el("h1", "hero-name", `<span class="emoji">${data.emoji || ""}</span>${data.displayName}`);
   const rule = el("div", "hero-rule");
   const tags = el("div", "tag-row");
   (data.tags || []).forEach(t => tags.appendChild(el("span", "tag", t)));
-  hero.append(frame, name, rule, tags);
+  content.append(name, rule, tags);
+
   if (data.avatarArtist) {
     const credit = el("p", "avatar-credit", `繪師：${data.avatarArtistUrl ? `<a href="${data.avatarArtistUrl}" target="_blank" rel="noopener noreferrer">${data.avatarArtist}</a>` : data.avatarArtist}`);
-    hero.append(credit);
+    content.append(credit);
   }
+
+  hero.append(visual, content);
 }
 
 /* ---------- About / games ---------- */
@@ -53,6 +64,7 @@ function plainBlock(label, text, note) {
 
 function renderAbout(data) {
   const wrap = document.getElementById("about");
+  if (!wrap) return;
   if (data.intro) {
     const introBlock = plainBlock("自我介紹", data.intro);
     introBlock.classList.add("intro-block");
@@ -121,6 +133,7 @@ function renderGallery(items) {
 /* ---------- Friends ---------- */
 function renderFriends(list) {
   const wrap = document.getElementById("friends-list");
+  if (!wrap) return;
   (list || []).forEach(f => {
     const row = el("div", "friend-row");
     row.innerHTML = `
@@ -140,6 +153,7 @@ function renderFriends(list) {
 /* ---------- Social ---------- */
 function renderSocial(list) {
   const wrap = document.getElementById("social-list");
+  if (!wrap) return;
   (list || []).forEach(s => {
     const hasLink = !!s.url;
     const row = document.createElement(hasLink ? "a" : "div");
@@ -205,11 +219,15 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFriends(SITE_DATA.friends);
   renderSocial(SITE_DATA.social);
 
-  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-  document.getElementById("lightbox").addEventListener("click", (e) => {
-    if (e.target.id === "lightbox") closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightbox = document.getElementById("lightbox");
+  if (lightboxClose && lightbox) {
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  }
 });

@@ -4,57 +4,37 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>慕伊</title>
-<meta name="description" content="慕伊的檔案" />
+<meta name="description" content="慕伊的個人小檔案" />
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.4" />
+<link rel="stylesheet" href="style.css?v=7.0" />
 </head>
 <body>
 
-<div class="page">
+<div class="page card-home-page">
 
-  <!-- 個人檔案 -->
   <header class="hero card-section" id="hero"></header>
 
-  <!-- 關於 / 遊戲清單 -->
-  <section class="section card-section" id="about-section">
-    <div id="about"></div>
-  </section>
-
-  <div class="divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 遊戲好友 -->
-  <section class="section card-section" id="friends-section">
-    <h2 class="section-title">遊戲好友</h2>
-    <div class="friends-list" id="friends-list"></div>
-  </section>
-
-  <div class="divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 社交連結 -->
-  <section class="section card-section" id="social-section">
-    <h2 class="section-title">社交連結</h2>
-    <div class="social-list" id="social-list"></div>
-  </section>
-
-  <div class="divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 創作區連結 -->
-  <section class="section card-section" id="works-link-section">
-    <h2 class="section-title">創作區</h2>
-    <div class="works-link-list">
-      <a class="works-link" href="gallery-tui.html">
-        推
-        <span class="works-link-arrow">→</span>
-      </a>
-      <a class="works-link" href="gallery-oc.html">
-        OC
-        <span class="works-link-arrow">→</span>
-      </a>
-    </div>
-  </section>
+  <nav class="works-link-list card-home-nav" aria-label="分區導覽">
+    <a class="works-link" href="profile.html">
+      個人檔案
+      <span class="works-link-arrow">→</span>
+    </a>
+    <a class="works-link" href="friends.html">
+      遊戲好友
+      <span class="works-link-arrow">→</span>
+    </a>
+    <a class="works-link" href="social.html">
+      社交連結
+      <span class="works-link-arrow">→</span>
+    </a>
+    <a class="works-link" href="works.html">
+      創作區
+      <span class="works-link-arrow">→</span>
+    </a>
+  </nav>
 
   <footer class="footer">
     <p>手動打造，非官方頁面 · 內容如有更新請直接聯絡本人</p>
@@ -62,16 +42,7 @@
 
 </div>
 
-<!-- 圖片燈箱 -->
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lightbox-close" id="lightbox-close" aria-label="關閉">✕</button>
-  <div class="lightbox-body">
-    <img id="lightbox-img" src="" alt="" />
-    <div class="lightbox-caption" id="lightbox-caption" hidden></div>
-  </div>
-</div>
-
-<script src="data.js?v=2.4"></script>
-<script src="script.js?v=2.4"></script>
+<script src="data.js?v=7.0"></script>
+<script src="script.js?v=7.0"></script>
 </body>
 </html>
