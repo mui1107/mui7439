@@ -1379,6 +1379,8 @@ body.card-home-body::after{
   width:100%;
   height:100svh;
   overflow:hidden;
+  display:flex;
+  align-items:center;
 }
 
 .splash-bg{
@@ -1390,7 +1392,7 @@ body.card-home-body::after{
   content:"";
   position:absolute;
   inset:0;
-  background:rgba(255,250,252,.42);
+  background:rgba(255,250,252,.22);
 }
 .splash-bg img{
   width:100%;
@@ -1403,14 +1405,18 @@ body.card-home-body::after{
 .splash-frame{
   position:relative;
   z-index:2;
-  height:100%;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   gap:26px;
+  width:100%;
   max-width:380px;
-  padding:0 28px;
+  margin:0 20px;
+  padding:28px 24px;
   box-sizing:border-box;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(10px);
+  border-radius:22px;
+  box-shadow:0 10px 30px rgba(var(--rose-rgb),.12);
 }
 
 #hero.splash-content{
@@ -1426,18 +1432,16 @@ body.card-home-body::after{
   letter-spacing:.36em;
   color:var(--gold-soft);
   font-weight:600;
-  text-shadow:0 1px 10px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.9);
 }
 
 .splash-name{
   margin:0;
   font-family:var(--serif);
   font-weight:700;
-  font-size:clamp(38px,11vw,52px);
+  font-size:clamp(34px,10vw,46px);
   line-height:1.1;
   letter-spacing:.07em;
   color:var(--rose-deep);
-  text-shadow:0 2px 16px rgba(255,255,255,.95),0 1px 3px rgba(255,255,255,.9);
 }
 .splash-name .emoji{ margin-right:8px; }
 
@@ -1446,7 +1450,6 @@ body.card-home-body::after{
   font-size:13px;
   font-style:italic;
   color:var(--text-muted);
-  text-shadow:0 1px 10px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.9);
 }
 
 .splash-tags{
@@ -1457,15 +1460,13 @@ body.card-home-body::after{
 .splash-tags .tag{
   font-size:11px;
   padding:4px 10px;
-  background:rgba(255,255,255,.78);
-  backdrop-filter:blur(4px);
+  background:rgba(255,255,255,.7);
 }
 
 .splash-credit{
   margin:14px 0 0;
   font-size:10px;
   color:var(--text-faint);
-  text-shadow:0 1px 8px rgba(255,255,255,.9);
 }
 .splash-credit a{
   color:var(--rose);
