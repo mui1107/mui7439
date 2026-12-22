@@ -1358,7 +1358,7 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
    V7 — 名片首頁：一張小名片，基本資訊 + 小按鈕都在卡片裡
    ========================================================= */
 .card-home-page{
-  max-width:320px;
+  max-width:480px;
   min-height:100svh;
   display:flex;
   flex-direction:column;
@@ -1369,52 +1369,63 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
 .id-card{
   display:flex;
   flex-direction:column;
-  align-items:center;
-  text-align:center;
-  padding:26px 22px 22px;
+  align-items:stretch;
+  text-align:left;
+  padding:20px 24px;
 }
 .id-card .hero{
   padding:0;
   margin:0;
   width:100%;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:16px;
+  text-align:left;
 }
+.id-card .hero-visual{ flex-shrink:0; }
+.id-card .hero-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+}
+.id-card .hero-kicker{ display:none; }
 .id-card .hero-frame{
-  width:92px;
-  height:106px;
-  border-radius:60px 60px 14px 14px;
+  width:68px;
+  height:80px;
+  border-radius:40px 40px 10px 10px;
 }
 .id-card .hero-frame img{
   object-position:50% 12%;
 }
 .id-card .hero-name{
-  margin:14px 0 2px;
-  font-size:21px;
-  letter-spacing:.08em;
+  margin:0 0 4px;
+  font-size:19px;
+  letter-spacing:.06em;
 }
 .id-card .hero-rule{
-  width:26px;
-  height:1px;
-  margin:9px auto 11px;
+  display:none;
 }
 .id-card .tag-row{
-  justify-content:center;
+  justify-content:flex-start;
   gap:6px;
 }
 .id-card .tag{
-  font-size:10.5px;
-  padding:3px 9px;
+  font-size:10px;
+  padding:3px 8px;
 }
 .id-card .avatar-credit{
-  text-align:center;
-  margin-top:10px;
-  font-size:10px;
+  text-align:left;
+  margin-top:6px;
+  font-size:9px;
 }
 .id-card-nav{
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
+  justify-content:flex-start;
   gap:7px;
-  margin-top:18px;
+  margin-top:16px;
   width:100%;
 }
 .id-card-nav a{
