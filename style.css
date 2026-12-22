@@ -1354,121 +1354,158 @@ body:after{width:34rem;height:34rem;right:-20rem;bottom:-23rem;border:1px solid 
 @media(max-width:480px){.hero-name{font-size:34px}.section-title{font-size:19px}}
 
 
+
+
 /* =========================================================
-   V7 — 名片首頁：一張小名片，基本資訊 + 小按鈕都在卡片裡
+   V8 — 首頁改為滿版插畫首頁：大圖當背景，左側文字跟導覽按鈕
    ========================================================= */
 html:has(body.card-home-body){
-  background:#fbeef3;
+  background:#fff6f8;
 }
 body.card-home-body{
   min-height:100svh;
   height:100svh;
   margin:0;
-  background:#fbeef3;
   overflow:hidden;
+  background:#fff6f8;
 }
 body.card-home-body::before,
 body.card-home-body::after{
   display:none;
 }
-.card-home-body .page::before,
-.card-home-body .page::after{
-  display:none;
-}
-.card-home-page{
-  max-width:none;
+
+.splash-page{
+  position:relative;
   width:100%;
   height:100svh;
-  padding:0;
-  margin:0;
-  display:flex;
+  overflow:hidden;
 }
-.card-home-page .id-card{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:center;
-  text-align:left;
+
+.splash-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.splash-bg img{
   width:100%;
   height:100%;
-  padding:28px 24px;
-  margin:0;
-  border-radius:0;
-  border-width:0 0 0 0;
+  object-fit:cover;
+  object-position:50% 10%;
+  display:block;
 }
-.card-home-page .id-card::before{
-  display:none;
+
+.splash-scrim{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(
+    100deg,
+    rgba(255,246,249,.97) 0%,
+    rgba(255,246,249,.88) 32%,
+    rgba(255,246,249,.42) 56%,
+    rgba(255,246,249,0) 76%
+  );
 }
-.id-card .hero{
-  padding:0;
-  margin:0 auto;
-  width:100%;
-  max-width:420px;
+
+.splash-frame{
+  position:relative;
+  z-index:2;
+  height:100%;
   display:flex;
-  flex-direction:row;
-  align-items:center;
-  gap:20px;
-  text-align:left;
+  flex-direction:column;
+  justify-content:center;
+  gap:26px;
+  max-width:380px;
+  padding:0 28px;
+  box-sizing:border-box;
 }
-.id-card .hero-visual{ flex-shrink:0; }
-.id-card .hero-content{
+
+#hero.splash-content{
   display:flex;
   flex-direction:column;
   align-items:flex-start;
-  min-width:0;
+  text-align:left;
 }
-.id-card .hero-kicker{ display:none; }
-.id-card .hero-frame{
-  width:96px;
-  height:112px;
-  border-radius:56px 56px 14px 14px;
+
+.splash-kicker{
+  margin:0 0 14px;
+  font-size:11px;
+  letter-spacing:.36em;
+  color:var(--gold-soft);
+  font-weight:600;
 }
-.id-card .hero-frame img{
-  object-position:50% 12%;
+
+.splash-name{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(38px,11vw,52px);
+  line-height:1.1;
+  letter-spacing:.07em;
+  color:var(--rose-deep);
 }
-.id-card .hero-name{
-  margin:0 0 6px;
-  font-size:26px;
-  letter-spacing:.06em;
+.splash-name .emoji{ margin-right:8px; }
+
+.splash-quote{
+  margin:16px 0 0;
+  font-size:13px;
+  font-style:italic;
+  color:var(--text-muted);
 }
-.id-card .hero-rule{
-  display:none;
-}
-.id-card .tag-row{
+
+.splash-tags{
   justify-content:flex-start;
   gap:7px;
+  margin-top:18px;
 }
-.id-card .tag{
-  font-size:12px;
+.splash-tags .tag{
+  font-size:11px;
   padding:4px 10px;
+  background:rgba(255,255,255,.55);
 }
-.id-card .avatar-credit{
-  text-align:left;
-  margin-top:8px;
+
+.splash-credit{
+  margin:14px 0 0;
   font-size:10px;
+  color:var(--text-faint);
 }
-.id-card-nav{
+.splash-credit a{
+  color:var(--rose);
+  text-decoration:none;
+  border-bottom:1px solid rgba(var(--rose-rgb),.4);
+}
+
+.splash-nav{
   display:flex;
   flex-wrap:wrap;
-  justify-content:flex-start;
   gap:9px;
-  margin:20px auto 0;
-  width:100%;
-  max-width:420px;
 }
-.id-card-nav a{
-  font-family:var(--sans);
-  font-size:13.5px;
-  color:var(--rose-deep);
-  background:rgba(255,255,255,.55);
-  border:1px solid rgba(var(--rose-rgb),.3);
+.splash-nav a{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 16px;
+  border:1px solid rgba(var(--rose-rgb),.35);
   border-radius:999px;
-  padding:8px 17px;
+  background:rgba(255,255,255,.58);
+  backdrop-filter:blur(6px);
+  color:var(--rose-deep);
+  font-size:12.5px;
+  letter-spacing:.04em;
   text-decoration:none;
-  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
-.id-card-nav a:hover{
+.splash-nav a span{
+  font-size:9px;
+  color:var(--gold-soft);
+}
+.splash-nav a:hover{
   background:#fff;
   border-color:var(--rose);
   transform:translateY(-1px);
+}
+
+@media (max-width:360px){
+  .splash-name{ font-size:34px; }
+  .splash-frame{ padding:0 20px; gap:20px; }
 }

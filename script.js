@@ -17,30 +17,30 @@ function el(tag, className, html) {
   return node;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero（首頁：滿版背景圖 + 左側文字） ---------- */
 function renderHero(data) {
   const hero = document.getElementById("hero");
   if (!hero) return;
   hero.innerHTML = "";
 
-  const visual = el("div", "hero-visual");
-  const frame = el("div", "hero-frame", `<img src="${data.avatar}" alt="${data.displayName} 的頭像" />`);
-  visual.appendChild(frame);
-
-  const content = el("div", "hero-content");
-  content.appendChild(el("p", "hero-kicker", "A LITTLE SPACE OF MY OWN"));
-  const name = el("h1", "hero-name", `<span class="emoji">${data.emoji || ""}</span>${data.displayName}`);
-  const rule = el("div", "hero-rule");
-  const tags = el("div", "tag-row");
-  (data.tags || []).forEach(t => tags.appendChild(el("span", "tag", t)));
-  content.append(name, rule, tags);
-
-  if (data.avatarArtist) {
-    const credit = el("p", "avatar-credit", `繪師：${data.avatarArtistUrl ? `<a href="${data.avatarArtistUrl}" target="_blank" rel="noopener noreferrer">${data.avatarArtist}</a>` : data.avatarArtist}`);
-    content.append(credit);
+  const bgImg = document.getElementById("splash-avatar");
+  if (bgImg) {
+    bgImg.src = data.avatar;
+    bgImg.alt = data.displayName + " 的頭像";
   }
 
-  hero.append(visual, content);
+  hero.appendChild(el("p", "splash-kicker", "PERSONAL ARCHIVE"));
+  hero.appendChild(el("h1", "splash-name", `<span class="emoji">${data.emoji || ""}</span>${data.displayName}`));
+  hero.appendChild(el("p", "splash-quote", "— A LITTLE SPACE OF MY OWN —"));
+
+  const tags = el("div", "tag-row splash-tags");
+  (data.tags || []).forEach(t => tags.appendChild(el("span", "tag", t)));
+  hero.appendChild(tags);
+
+  if (data.avatarArtist) {
+    const credit = el("p", "splash-credit", `繪師：${data.avatarArtistUrl ? `<a href="${data.avatarArtistUrl}" target="_blank" rel="noopener noreferrer">${data.avatarArtist}</a>` : data.avatarArtist}`);
+    hero.appendChild(credit);
+  }
 }
 
 /* ---------- About / games ---------- */
