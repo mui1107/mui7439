@@ -1361,8 +1361,11 @@ html:has(body.card-home-body){
   background:#fbeef3;
 }
 body.card-home-body{
-  min-height:0;
+  min-height:100svh;
+  height:100svh;
+  margin:0;
   background:#fbeef3;
+  overflow:hidden;
 }
 body.card-home-body::before,
 body.card-home-body::after{
@@ -1373,26 +1376,38 @@ body.card-home-body::after{
   display:none;
 }
 .card-home-page{
-  max-width:480px;
-  padding-top:0;
-  padding-bottom:0;
+  max-width:none;
+  width:100%;
+  height:100svh;
+  padding:0;
+  margin:0;
+  display:flex;
 }
 .card-home-page .id-card{
   display:flex;
   flex-direction:column;
   align-items:stretch;
+  justify-content:center;
   text-align:left;
-  padding:16px 20px;
+  width:100%;
+  height:100%;
+  padding:28px 24px;
   margin:0;
+  border-radius:0;
+  border-width:0 0 0 0;
+}
+.card-home-page .id-card::before{
+  display:none;
 }
 .id-card .hero{
   padding:0;
-  margin:0;
+  margin:0 auto;
   width:100%;
+  max-width:420px;
   display:flex;
   flex-direction:row;
   align-items:center;
-  gap:16px;
+  gap:20px;
   text-align:left;
 }
 .id-card .hero-visual{ flex-shrink:0; }
@@ -1404,16 +1419,16 @@ body.card-home-body::after{
 }
 .id-card .hero-kicker{ display:none; }
 .id-card .hero-frame{
-  width:68px;
-  height:80px;
-  border-radius:40px 40px 10px 10px;
+  width:96px;
+  height:112px;
+  border-radius:56px 56px 14px 14px;
 }
 .id-card .hero-frame img{
   object-position:50% 12%;
 }
 .id-card .hero-name{
-  margin:0 0 4px;
-  font-size:19px;
+  margin:0 0 6px;
+  font-size:26px;
   letter-spacing:.06em;
 }
 .id-card .hero-rule{
@@ -1421,33 +1436,34 @@ body.card-home-body::after{
 }
 .id-card .tag-row{
   justify-content:flex-start;
-  gap:6px;
+  gap:7px;
 }
 .id-card .tag{
-  font-size:10px;
-  padding:3px 8px;
+  font-size:12px;
+  padding:4px 10px;
 }
 .id-card .avatar-credit{
   text-align:left;
-  margin-top:6px;
-  font-size:9px;
+  margin-top:8px;
+  font-size:10px;
 }
 .id-card-nav{
   display:flex;
   flex-wrap:wrap;
   justify-content:flex-start;
-  gap:7px;
-  margin-top:12px;
+  gap:9px;
+  margin:20px auto 0;
   width:100%;
+  max-width:420px;
 }
 .id-card-nav a{
   font-family:var(--sans);
-  font-size:12px;
+  font-size:13.5px;
   color:var(--rose-deep);
   background:rgba(255,255,255,.55);
   border:1px solid rgba(var(--rose-rgb),.3);
   border-radius:999px;
-  padding:6px 14px;
+  padding:8px 17px;
   text-decoration:none;
   transition:transform .2s ease,background .2s ease,border-color .2s ease;
 }
